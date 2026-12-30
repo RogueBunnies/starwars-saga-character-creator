@@ -8,12 +8,12 @@ export interface ClassRecord {id:string;name:string;kind:'heroic'|'prestige';sou
 export interface FeatRecord {id:string;name:string;source:Sourcebook;prerequisites:string[];effect?:string;tags:string[];provenance:Provenance}
 export interface TalentRecord {id:string;name:string;tree:string;classes:string[];source:Sourcebook;prerequisites:string[];effect?:string;provenance:Provenance}
 const seed=(source:Sourcebook):Provenance=>({source,status:'needs-verification',note:'Catalog identity seeded; mechanical details require primary-source verification.'});
-export const species:SpeciesRecord[]=[
+export const species:SpeciesRecord[]=( [
 ['human','Human'],['bothan','Bothan'],['cerean','Cerean'],['duros','Duros'],['ewok','Ewok'],['gamorrean','Gamorrean'],['gran','Gran'],['kel-dor','Kel Dor'],['mon-calamari','Mon Calamari'],['rodian','Rodian'],['sullustan','Sullustan'],['trandoshan','Trandoshan'],['twilek','Twi’lek'],['wookiee','Wookiee'],['zabrak','Zabrak']
-].map(([id,name])=>({id,name,source:'Core Rulebook',traits:['Species traits pending structured transcription'],provenance:seed('Core Rulebook')}));
-export const classes:ClassRecord[]=[
+] as const).map(([id,name])=>({id,name,source:'Core Rulebook',traits:['Species traits pending structured transcription'],provenance:seed('Core Rulebook')}));
+export const classes:ClassRecord[]=( [
 ['jedi','Jedi','heroic','Core Rulebook','Force-aware heroic class.'],['noble','Noble','heroic','Core Rulebook','Leader, negotiator and influential public figure.'],['scout','Scout','heroic','Core Rulebook','Explorer and survival specialist.'],['scoundrel','Scoundrel','heroic','Core Rulebook','Resourceful operator and opportunist.'],['soldier','Soldier','heroic','Core Rulebook','Combat-focused heroic class.'],['jedi-knight','Jedi Knight','prestige','Core Rulebook','Jedi prestige class.'],['jedi-master','Jedi Master','prestige','Jedi Academy Training Manual','Advanced Jedi prestige class.'],['ace-pilot','Ace Pilot','prestige','Starships of the Galaxy','Elite starfighter pilot prestige class.'],['bounty-hunter','Bounty Hunter','prestige','Scum and Villainy','Specialist tracker and capture operative.'],['officer','Officer','prestige','Galaxy at War','Military command prestige class.']
-].map(([id,name,kind,source,description])=>({id,name,kind,source,description,prerequisites:kind==='prestige'?['Prerequisites pending verification']:[],provenance:seed(source)}));
+] as const).map(([id,name,kind,source,description])=>({id,name,kind,source,description,prerequisites:kind==='prestige'?['Prerequisites pending verification']:[],provenance:seed(source)}));
 export const feats:FeatRecord[]=[
 {id:'skill-focus',name:'Skill Focus',source:'Core Rulebook',prerequisites:[],tags:['skill'],provenance:seed('Core Rulebook')},
 {id:'point-blank-shot',name:'Point Blank Shot',source:'Core Rulebook',prerequisites:[],tags:['combat','ranged'],provenance:seed('Core Rulebook')},
